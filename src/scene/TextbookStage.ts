@@ -103,6 +103,7 @@ export class TextbookStage {
   private clock = new THREE.Clock();
   private pulseMeshes: THREE.Mesh[] = [];
   private disposed = false;
+  private readonly resizeObserver: ResizeObserver;
 
   constructor(container: HTMLElement, callbacks: StageCallbacks) {
     this.container = container;
@@ -163,6 +164,8 @@ export class TextbookStage {
     this.renderer.domElement.addEventListener('pointerleave', this.onPointerLeave);
     this.renderer.domElement.addEventListener('click', this.onClick);
     window.addEventListener('resize', this.onResize);
+    this.resizeObserver = new ResizeObserver(() => this.onResize());
+    this.resizeObserver.observe(this.container);
 
     this.animate();
   }
@@ -1094,6 +1097,7 @@ export class TextbookStage {
     this.disposed = true;
     cancelAnimationFrame(this.animFrameId);
     window.removeEventListener('resize', this.onResize);
+    this.resizeObserver.disconnect();
     this.renderer.domElement.removeEventListener('pointermove', this.onPointerMove);
     this.renderer.domElement.removeEventListener('pointerleave', this.onPointerLeave);
     this.renderer.domElement.removeEventListener('click', this.onClick);
