@@ -1,18 +1,39 @@
 import type { Edition } from '../state/bookState';
 import type { SceneBeatId } from './bookData';
 
-export type RuntimeLabId =
-  | 'chat-template'
-  | 'input-tensors'
-  | 'logit-processors'
-  | 'detokenizer-buffer';
+export type VisualId =
+  | 'v1-chat-template'
+  | 'v2-bpe-welder'
+  | 'v3-input-tensors'
+  | 'v4-pca-3d'
+  | 'v4-embed-rope'
+  | 'v5-residual-highway'
+  | 'v6-norm-leveler'
+  | 'v7-attn-gap'
+  | 'v7-attn-qk'
+  | 'v7-attn-mask'
+  | 'v7-attn-value'
+  | 'v7-attn-heads'
+  | 'v8-mlp-and-gate'
+  | 'v8-mlp-512'
+  | 'v8-moe-router'
+  | 'v9-logit-lens'
+  | 'v10-lm-head'
+  | 'v11-logit-processors'
+  | 'v12-sampling-stop'
+  | 'v13-loop-kv'
+  | 'v14-detok-buffer'
+  | 'v15-loss-valley'
+  | 'v15-chain-rule'
+  | 'v15-training-replay'
+  | 'v16-ablation'
+  | 'v16-scale-diff'
+  | 'v17-post-training';
 
 export interface SectionViewSpec {
   id: string;
   label: string;
-  kind: '3d' | 'precision2d' | 'runtime2d';
-  sceneBeat?: SceneBeatId;
-  runtimeLab?: RuntimeLabId;
+  visualId: VisualId;
 }
 
 export interface PipelineSection {
@@ -42,7 +63,7 @@ export const PIPELINE_SECTIONS: PipelineSection[] = [
     title: 'Input Interface & Chat Templates',
     shortTitle: 'Chat Templates',
     views: [
-      { id: 'tpl', label: 'Chat Template Lab', kind: 'runtime2d', runtimeLab: 'chat-template' },
+      { id: 'tpl', label: 'Split-Track Template', visualId: 'v1-chat-template' },
     ],
     prose: {
       beginner: [
@@ -70,9 +91,7 @@ export const PIPELINE_SECTIONS: PipelineSection[] = [
     title: 'Tokenization & Byte-Pair Encoding',
     shortTitle: 'Tokenizer',
     views: [
-      { id: 'bpe2d', label: 'BPE Welder', kind: 'precision2d', sceneBeat: 'ch1-2-bpe-merges' },
-      { id: 'ext', label: 'Chars vs. Subwords', kind: '3d', sceneBeat: 'ch1-1-extremes' },
-      { id: 'space', label: 'Spaces & Blindspot', kind: '3d', sceneBeat: 'ch1-3-spaces-blindspot' },
+      { id: 'bpe', label: 'BPE Welder & X-Ray', visualId: 'v2-bpe-welder' },
     ],
     prose: {
       beginner: [
@@ -98,9 +117,7 @@ export const PIPELINE_SECTIONS: PipelineSection[] = [
     title: 'Input Tensors: Token IDs, Attention Mask, & Position IDs',
     shortTitle: 'Input Tensors',
     views: [
-      { id: 'tensors', label: 'Live Tensors Table', kind: 'runtime2d', runtimeLab: 'input-tensors' },
-      { id: 'ctx', label: '64-Slot Context Desk', kind: '3d', sceneBeat: 'ch1-5-context-window' },
-      { id: 'ids', label: 'Raw Integer IDs', kind: '3d', sceneBeat: 'ch1-4-token-ids' },
+      { id: 'ten', label: 'Input Tensors & 64-Slot Desk', visualId: 'v3-input-tensors' },
     ],
     prose: {
       beginner: [
@@ -132,10 +149,8 @@ export const PIPELINE_SECTIONS: PipelineSection[] = [
     shortTitle: 'Embeddings & RoPE',
     formulaBeat: 'ch2-2-pca-cloud',
     views: [
-      { id: 'pca', label: '3D PCA Cloud', kind: '3d', sceneBeat: 'ch2-2-pca-cloud' },
-      { id: 'wte', label: 'wte Lookup', kind: '3d', sceneBeat: 'ch2-1-wte-lookup' },
-      { id: 'wpe', label: 'wte + wpe → h₀', kind: '3d', sceneBeat: 'ch2-4-wpe-add' },
-      { id: 'rope', label: 'RoPE Wheel', kind: '3d', sceneBeat: 'ch2-5-rope' },
+      { id: 'pca', label: '3D PCA Cloud', visualId: 'v4-pca-3d' },
+      { id: 'rope', label: 'wte+wpe & RoPE Clock', visualId: 'v4-embed-rope' },
     ],
     prose: {
       beginner: [
@@ -171,8 +186,7 @@ export const PIPELINE_SECTIONS: PipelineSection[] = [
     shortTitle: 'Residual Stream',
     formulaBeat: 'ch3-1-residual-bus',
     views: [
-      { id: 'bus', label: 'Residual Highway', kind: '3d', sceneBeat: 'ch3-1-residual-bus' },
-      { id: 'cut', label: 'Break-It: Cut Skip', kind: '3d', sceneBeat: 'ch3-2-cut-highway' },
+      { id: 'bus', label: 'Residual Highway', visualId: 'v5-residual-highway' },
     ],
     prose: {
       beginner: [
@@ -205,8 +219,7 @@ export const PIPELINE_SECTIONS: PipelineSection[] = [
     shortTitle: 'Normalization',
     formulaBeat: 'ch3-3-layernorm',
     views: [
-      { id: 'ln1', label: 'Pre-LayerNorm LN₁', kind: '3d', sceneBeat: 'ch3-3-layernorm' },
-      { id: 'rms', label: 'RMSNorm & Final LN_f', kind: '3d', sceneBeat: 'ch3-4-rmsnorm' },
+      { id: 'ln', label: 'Signal Leveler (LN / RMS)', visualId: 'v6-norm-leveler' },
     ],
     prose: {
       beginner: [
@@ -240,12 +253,11 @@ export const PIPELINE_SECTIONS: PipelineSection[] = [
     shortTitle: 'Self-Attention',
     formulaBeat: 'attn-2-dot-product',
     views: [
-      { id: 'a1', label: '1. Problem', kind: '3d', sceneBeat: 'attn-1-problem' },
-      { id: 'a2', label: '2. One Q·K', kind: '3d', sceneBeat: 'attn-2-dot-product' },
-      { id: 'a3', label: '3. Scan Row', kind: '3d', sceneBeat: 'attn-3-scan-row' },
-      { id: 'a4', label: '4. Mask & Softmax', kind: '3d', sceneBeat: 'attn-4-mask-softmax' },
-      { id: 'a5', label: '5. Value Mix A·V', kind: '3d', sceneBeat: 'attn-5-value-mixer' },
-      { id: 'a6', label: '6. Matrix & 4 Heads', kind: '3d', sceneBeat: 'attn-6-multihead-full' },
+      { id: 'a1', label: '1. Context Gap', visualId: 'v7-attn-gap' },
+      { id: 'a2', label: '2. One Q·K', visualId: 'v7-attn-qk' },
+      { id: 'a3', label: '3. Mask & Softmax', visualId: 'v7-attn-mask' },
+      { id: 'a4', label: '4. Value Pour A·V', visualId: 'v7-attn-value' },
+      { id: 'a5', label: '5. All 4 Heads', visualId: 'v7-attn-heads' },
     ],
     prose: {
       beginner: [
@@ -289,10 +301,9 @@ export const PIPELINE_SECTIONS: PipelineSection[] = [
     shortTitle: 'MLP / FFN',
     formulaBeat: 'ch5-3-gelu',
     views: [
-      { id: 'gelu2d', label: 'GELU & 512 Neurons', kind: 'precision2d', sceneBeat: 'ch5-3-gelu' },
-      { id: 'exp', label: '4× Expansion', kind: '3d', sceneBeat: 'ch5-2-expansion' },
-      { id: 'down', label: 'Write-Back W_down', kind: '3d', sceneBeat: 'ch5-4-wdown' },
-      { id: 'moe', label: 'SwiGLU & MoE', kind: '3d', sceneBeat: 'ch5-5-swiglu-moe' },
+      { id: 'and', label: 'AND-Gate & GELU', visualId: 'v8-mlp-and-gate' },
+      { id: 'n512', label: '512 Live Neurons', visualId: 'v8-mlp-512' },
+      { id: 'moe', label: 'MoE Router', visualId: 'v8-moe-router' },
     ],
     prose: {
       beginner: [
@@ -330,8 +341,7 @@ export const PIPELINE_SECTIONS: PipelineSection[] = [
     title: 'Depth & Iterative Refinement',
     shortTitle: 'Depth & Logit Lens',
     views: [
-      { id: 'lens', label: '4-Block Logit Lens', kind: '3d', sceneBeat: 'ch6-1-logit-lens' },
-      { id: 'full', label: 'Full 4-Block Cutaway', kind: '3d', sceneBeat: 'ch8-5-capstone' },
+      { id: 'lens', label: '4-Layer Logit Lens', visualId: 'v9-logit-lens' },
     ],
     prose: {
       beginner: [
@@ -353,7 +363,7 @@ export const PIPELINE_SECTIONS: PipelineSection[] = [
     title: 'Final Normalization & LM Head (Logits)',
     shortTitle: 'LM Head & Logits',
     views: [
-      { id: 'unembed', label: '512 Raw Logits', kind: '3d', sceneBeat: 'ch6-2-unembed' },
+      { id: 'lm', label: '512 Raw Logits', visualId: 'v10-lm-head' },
     ],
     prose: {
       beginner: [
@@ -384,8 +394,7 @@ export const PIPELINE_SECTIONS: PipelineSection[] = [
     shortTitle: 'Logit Processors',
     formulaBeat: 'ch6-3-temperature',
     views: [
-      { id: 'proc', label: 'Logit Processors Lab', kind: 'runtime2d', runtimeLab: 'logit-processors' },
-      { id: 'temp3d', label: 'Temperature 3D', kind: '3d', sceneBeat: 'ch6-3-temperature' },
+      { id: 'proc', label: 'Logit Processors & τ', visualId: 'v11-logit-processors' },
     ],
     prose: {
       beginner: [
@@ -416,7 +425,7 @@ export const PIPELINE_SECTIONS: PipelineSection[] = [
     title: 'Sampling Engine, Token Selection, & Stop/EOS Check',
     shortTitle: 'Sampling & Stop',
     views: [
-      { id: 'nuc', label: 'Top-k / Top-p Cutoff', kind: '3d', sceneBeat: 'ch6-4-nucleus' },
+      { id: 'samp', label: 'Cutoff & Stop Gate', visualId: 'v12-sampling-stop' },
     ],
     prose: {
       beginner: [
@@ -449,8 +458,7 @@ export const PIPELINE_SECTIONS: PipelineSection[] = [
     title: 'Autoregressive Loop, KV Cache, & Quantization',
     shortTitle: 'Loop & KV Cache',
     views: [
-      { id: 'loop', label: 'Live +1 Token Loop', kind: '3d', sceneBeat: 'ch6-5-autoregression' },
-      { id: 'kv', label: 'Frozen KV Cache', kind: '3d', sceneBeat: 'ch6-6-kv-quant' },
+      { id: 'kv', label: 'Loop, KV Cache & Quant', visualId: 'v13-loop-kv' },
     ],
     prose: {
       beginner: [
@@ -484,7 +492,7 @@ export const PIPELINE_SECTIONS: PipelineSection[] = [
     title: 'Detokenization, Output Buffering, & Text Rendering',
     shortTitle: 'Detokenizer & Buffer',
     views: [
-      { id: 'buf', label: 'UTF-8 Buffer Lab', kind: 'runtime2d', runtimeLab: 'detokenizer-buffer' },
+      { id: 'buf', label: 'UTF-8 Buffer Belt', visualId: 'v14-detok-buffer' },
     ],
     prose: {
       beginner: [
@@ -510,11 +518,9 @@ export const PIPELINE_SECTIONS: PipelineSection[] = [
     shortTitle: 'Pre-Training & Backprop',
     formulaBeat: 'ch7-3-manual-backprop',
     views: [
-      { id: 'val3d', label: 'Real Loss Valley', kind: '3d', sceneBeat: 'ch7-3-manual-backprop' },
-      { id: 'chain2d', label: '2-Layer Chain Rule', kind: 'precision2d', sceneBeat: 'ch7-3-manual-backprop' },
-      { id: 'replay', label: 'Training Replay', kind: '3d', sceneBeat: 'ch7-4-training-replay' },
-      { id: 'ce', label: 'Per-Token Loss', kind: '3d', sceneBeat: 'ch7-2-cross-entropy' },
-      { id: 'hal', label: 'Hallucination Lab', kind: '3d', sceneBeat: 'ch7-5-hallucination' },
+      { id: 'val', label: 'Real Loss Valley', visualId: 'v15-loss-valley' },
+      { id: 'cr', label: '2-Layer Chain Rule', visualId: 'v15-chain-rule' },
+      { id: 'rep', label: 'Training Replay', visualId: 'v15-training-replay' },
     ],
     prose: {
       beginner: [
@@ -546,9 +552,8 @@ export const PIPELINE_SECTIONS: PipelineSection[] = [
     title: 'Scaling Laws, Frontier Diff, & Surgical Ablation',
     shortTitle: 'Scaling & Ablation',
     views: [
-      { id: 'scale', label: 'Scale Cathedral', kind: '3d', sceneBeat: 'ch8-2-scale' },
-      { id: 'abl', label: 'Surgical Ablation', kind: '3d', sceneBeat: 'ch8-1-ablation' },
-      { id: 'diff', label: 'Frontier Diff', kind: '3d', sceneBeat: 'ch8-3-frontier-diff' },
+      { id: 'abl', label: 'Circuit Breaker Lab', visualId: 'v16-ablation' },
+      { id: 'sc', label: 'Scale & Frontier Diff', visualId: 'v16-scale-diff' },
     ],
     prose: {
       beginner: [
@@ -572,7 +577,7 @@ export const PIPELINE_SECTIONS: PipelineSection[] = [
     title: 'Post-Training: SFT, RLHF/DPO, & Reasoning RL',
     shortTitle: 'Post-Training',
     views: [
-      { id: 'post2d', label: 'Behavior Comparator', kind: 'precision2d', sceneBeat: 'ch8-4-post-training' },
+      { id: 'post', label: '4-Stage Policy Comparator', visualId: 'v17-post-training' },
     ],
     prose: {
       beginner: [
